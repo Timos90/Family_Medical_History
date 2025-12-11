@@ -1,14 +1,18 @@
 # apps/Patient/urls.py
 from django.urls import path
-from . import views  # Correct import (use views, not view)
-
-from .views.patient import register_patient, login, view_profile
+from .views import (
+    register_patient, 
+    login, 
+    view_profile,
+    home_page,
+    patient_list,
+    patient_details
+)
 from apps.Disease.views import view_diseases
 from apps.Appointment.views import view_appointments
 from apps.Operation.views import view_operations
 from apps.Medication.views import view_medications
 from apps.Allergy.views import view_allergies
-from apps.Patient.view import home_page, patient_list,patient_details
 
 app_name = 'Patient-urls'
 

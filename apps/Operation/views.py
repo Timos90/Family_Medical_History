@@ -3,7 +3,7 @@ from rest_framework.views import APIView  # This should be here
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from apps.Operation.models.operation import Operation
-from apps.Operation.serializer import OperationSerializer
+from apps.Operation.serializers import OperationSerializer
 
 
 

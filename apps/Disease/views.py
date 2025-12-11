@@ -1,4 +1,4 @@
-from apps.Disease.serializer import DiseaseSerializer  # Ensure correct path to DiseaseSerializer
+from apps.Disease.serializers import DiseaseSerializer  # Fixed import path
 from apps.Patient.models import Patient
 from apps.Disease.models import Disease
 from django.shortcuts import get_object_or_404

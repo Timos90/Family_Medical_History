@@ -6,7 +6,7 @@ class Operation(models.Model):
     patient = models.ForeignKey(Patient, on_delete= models.CASCADE)
     operation = models.CharField(max_length=50, blank=True, null=True)
     doctor_or_hospital = models.CharField(max_length=50, blank=True, null=True)
-    operation_place = models.CharField(blank=True, null=True)
+    operation_place = models.CharField(max_length=100, blank=True, null=True)
     operation_date=models.DateField(blank=True, null=True)
     operation_costs = models.DecimalField(max_digits=6, decimal_places=2)
 

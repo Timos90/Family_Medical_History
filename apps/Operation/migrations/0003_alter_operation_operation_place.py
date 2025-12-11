@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="operation",
             name="operation_place",
-            field=models.CharField(blank=True, null=True),
+            field=models.CharField(max_length=100, blank=True, null=True),
         ),
     ]

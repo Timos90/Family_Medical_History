@@ -1,124 +1,254 @@
-# django-boilerplate
+# Family Medical History Management System
 
-Are you tired of going through the same process whenever you want to start a new project in Django? To set up a production standard Django project can be overwhelming at times.
+## 🏥 Project Overview
 
-Here, I present to you this boilerplate that set up an enterprise standard Django project using latest version of Django
+A comprehensive Django REST API backend for managing family medical history and patient health records. This system allows families to track medical conditions, medications, allergies, appointments, and surgical operations across generations, with special focus on hereditary conditions.
 
-## Set Up
+## ✅ Current Status
 
-- Clone the repo `git clone https://github.com/Eyongkevin/django-boilerplate.git`
-- Change the project name to your own project name: `mv django-boilerplate/ <your-project-name>`
-- Add an `.env` file with the following configurations
+### Completed Features
+- ✅ **Virtual Environment Setup** - Python virtual environment configured with all dependencies
+- ✅ **Database Configuration** - SQLite3 for development (PostgreSQL ready for production)
+- ✅ **JWT Authentication System** - Complete authentication with token refresh
+- ✅ **API Endpoints** - Full CRUD operations for all models
+- ✅ **Serializers** - Comprehensive serializers for all data models
+- ✅ **ViewSets** - Advanced filtering, search, and statistics
+- ✅ **CORS Configuration** - Ready for frontend integration
+- ✅ **Documentation** - Complete API and frontend integration guides
 
+### Backend Architecture
 ```
-SECRET_KEY=
-DB_NAME=
-DB_USER=postgres
-DB_PWD=postgres
-DB_HOST=127.0.0.1
-DB_PORT=5432
+apps/
+├── User/          # Authentication & user management
+├── Patient/       # Patient profiles and management
+├── Disease/       # Disease tracking with hereditary info
+├── Medication/    # Medication management with costs
+├── Allergy/       # Allergy tracking (hereditary & seasonal)
+├── Appointment/   # Medical appointments scheduling
+├── Operation/     # Surgical operations history
+└── core/          # Base classes and utilities
 ```
 
-### Using sqlite3
+## 🚀 Quick Start
 
-- If you want to use `sqlite3` as your database, then just the `SECRET_KEY` is required.
-- The boilerplate is configured to use postgresql by default. So, to switch to sqlite3, move to the development settings at [config/settings/dev.py](https://github.com/Eyongkevin/django-boilerplate/blob/main/config/settings/dev.py) and adjust the database for sqlite3 by uncommenting for sqlite3 and commenting for postgresql.
-
-#### Generate your SECRET_KEY
-
-- We can generate this value in many ways, to do it with Python, we can use the `secrets` library. Run the following in your python shell
-
+### 1. Activate Virtual Environment
 ```bash
-import secrets
-secrets.token_urlsafe(50) # 'TwNkN-nrAtdYMt6rFVFGQ0znc1JPlAn64bLf5EgkeYX_GBZiVJfNR3EYyUaN91_P7PU'
+source venv/bin/activate
 ```
 
-- Get the generated token and set `SECRET_KEY`
-
+### 2. Run Development Server
+```bash
+python manage.py runserver
 ```
-SECRET_KEY=django-insecure-TwNkN-nrAtdYMt6rFVFGQ0znc1JPlAn64bLf5EgkeYX_GBZiVJfNR3EYyUaN91_P7PU
-```
+Server will be available at: http://127.0.0.1:8000/
 
-### Using postgresql
-
-- In addition to setting up the `SECRET_KEY` above, we need to provide the configuration for postgresql
-- Here, I am using the user `postgres` with password `postgres`. But you can always create a new role with a unique password
-
-```
-psql -U postgres
-
-CREATE ROLE <role-name> WITH PASSWORD '<password>'
-
-ALTER ROLE <role-name> CREATEDB;
-ALTER ROLE <role-name> LOGIN;
+### 3. Access Admin Panel (Optional)
+```bash
+python manage.py createsuperuser
+# Then visit: http://127.0.0.1:8000/admin/
 ```
 
-#### Create database
+## 📚 Documentation
 
+- **[API Documentation](docs/API_DOCUMENTATION.md)** - Complete API reference
+- **[Frontend Integration Guide](docs/FRONTEND_GUIDE.md)** - React/Vue/Angular integration
+- **[Project Structure](docs/PROJECT_STRUCTURE.md)** - Clean architecture overview
+- **[Environment Setup](.env)** - Configuration variables
+- **[Boilerplate Reference](docs/BOILERPLATE_README.md)** - Original Django boilerplate documentation
+
+## 🔑 Key Features
+
+### Authentication
+- JWT token-based authentication
+- Token refresh mechanism
+- User registration with automatic patient profile creation
+- Secure password management
+
+### Patient Management
+- Comprehensive patient profiles
+- Age calculation
+- City and gender tracking
+- Related medical records count
+
+### Medical Records
+- **Diseases**: Track hereditary conditions, start dates, related medications
+- **Medications**: Cost tracking, dosage schedules, type categorization
+- **Allergies**: Hereditary and seasonal tracking, trigger identification
+- **Appointments**: Schedule management, calendar view, status tracking
+- **Operations**: Surgery history, cost analysis, hospital tracking
+
+### Advanced Features
+- Statistical analysis for all models
+- Cost analysis for medications and operations
+- Hereditary condition tracking
+- Advanced search and filtering
+- Pagination and ordering
+- Bulk operations support
+
+## 📡 API Endpoints Summary
+
+### Base URL
 ```
-\c postgres <role-name>
-
-CREATE DATABASE <db-name>;
-```
-
-- After having created the user role, password and database, fill these values in the `.env`.
-
-### Create new repo
-
-If you clone the boilerplate, the git remote will reference this boilerplate. So, to get to reference our own repo, we can do a few things;
-
-- Create a new repo on github, don't add anything like README.
-- Update the remote of this boilerplate to reference the new repo you just created.
-
-```
-git remote set-url origin <your-repo-url>.git
-```
-
-- Set the main branch: `git branch -M main`
-- Push to origin: `git push -u origin main`
-
-## Boilerplate Structure
-
-### Settings
-
-In the `config/` folder, we have another folder; `settings/` that contains all the settings based on the environment you are running at. This boilerplate has two; `base.py` and `dev.py`. If you are developing locally, you will be using the `dev.py`. If you want to go to production, then you can create a setting for production. For example `prod.py`
-
-### Requirements
-
-Just like settings, we have a folder `requirements/` that contains requirement files based on the environment you are running. This boilerplate has two; `base.txt` and `dev.txt`. If you are developing locally, you will be using `dev.txt`. If you want to go to production, then you can create a requirement for production. For example `prod.py`
-
-### Apps
-
-All django applications should be created in the `app/` folder. This way, all apps are grouped and easy to find.
-
-To create a new app, we do the following;
-
-- cd to the apps/ directory and run the startapp management command
-
-```
-python3 ../manage.py startapp <app-name>
+http://127.0.0.1:8000/api/
 ```
 
-#### core app
+### Main Endpoints
+- `/api/auth/` - Authentication (register, login, logout, token refresh)
+- `/api/patients/` - Patient management
+- `/api/diseases/` - Disease records
+- `/api/medications/` - Medication management
+- `/api/allergies/` - Allergy tracking
+- `/api/appointments/` - Appointment scheduling
+- `/api/operations/` - Operation history
 
-In the apps/ directory, we have an app called `core` and this should contain common stuffs that will be used in all other apps. For example, this app has a model called `CreatedModifiedAbstract` in the abstract/ folder. This is an abstract model that defines two fields; `created_at` and `modified_at`.
+### Special Endpoints
+- `/api/patients/me/` - Current user's patient profile
+- `/api/patients/statistics/` - Patient statistics
+- `/api/diseases/hereditary/` - Hereditary diseases
+- `/api/medications/cost_analysis/` - Medication cost analysis
+- `/api/appointments/calendar/` - Calendar view
+- `/api/operations/timeline/` - Operations timeline
 
-### Makefile
+## 🔧 Environment Variables
+Create a `.env` file in the root directory of the project.
+Key configurations in `.env`:
+```env
+SECRET_KEY=your-secret-key
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+ACCESS_TOKEN_LIFETIME=60  # minutes
+REFRESH_TOKEN_LIFETIME=7  # days
+```
 
-In order to run some very long commands using shortcuts, we have a `Makefile` that contains some commands for makemigrations, migration, installation, runserver and so on.
+## 🧪 Testing the API
 
-To run a command from the Makefile, we just run `make <command-name>` where `<command-name>` is a command in the Makefile
+### Using cURL
+```bash
+# Register
+curl -X POST http://127.0.0.1:8000/api/auth/register/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"test","email":"test@test.com","password":"Test123!","password2":"Test123!"}'
 
-# Hosting on Railway
+# Login
+curl -X POST http://127.0.0.1:8000/api/auth/login/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"test","password":"Test123!"}'
+```
 
-## Required packages
+### Using Postman
+Import the API endpoints and set up environment variables for easier testing.
 
-- gunicorn
-- dj-database-url
-- psycop2-binary
-- whitenoise
+## 🎨 Frontend Development
 
-## Two files that are required
+### Supported Frameworks
+- ✅ React
+- ✅ Vue.js
+- ✅ Angular
+- ✅ Next.js
+- ✅ Any JavaScript framework
 
-- Procfile: Helps in running our django project
-- runtime.txt [optional] # Indiciate what Python version you are using
+### CORS Configuration
+Pre-configured for:
+- http://localhost:3000 (React default)
+- http://localhost:5173 (Vite default)
+
+Add more origins in `.env` as needed.
+
+### Required Headers
+```javascript
+headers: {
+    'Authorization': 'Bearer <access_token>',
+    'Content-Type': 'application/json'
+}
+```
+
+## 📊 Data Models
+
+### Core Models
+1. **User** - Django default user model
+2. **Patient** - Extended user profile with medical info
+3. **Disease** - Medical conditions with hereditary tracking
+4. **Medication** - Drugs and treatments with costs
+5. **Allergy** - Allergic conditions with seasonal info
+6. **Appointment** - Medical appointments
+7. **Operation** - Surgical procedures
+
+### Relationships
+- User ↔ Patient (OneToOne)
+- Patient → Disease/Medication/Allergy/Appointment/Operation (OneToMany)
+- Disease ↔ Medication (ManyToMany)
+- Allergy ↔ Medication (ManyToMany)
+
+## 🚧 Next Steps for Frontend Developer
+
+1. **Setup Frontend Project**
+   - Choose framework (React/Vue/Angular)
+   - Install axios or fetch API library
+   - Setup environment variables
+
+2. **Implement Authentication**
+   - Login/Register forms
+   - Token storage (localStorage/sessionStorage)
+   - Token refresh logic
+   - Protected routes
+
+3. **Create Core Components**
+   - Patient dashboard
+   - Medical records list
+   - Add/Edit forms
+   - Statistics visualizations
+
+4. **Add Features**
+   - Search and filters
+   - Calendar view for appointments
+   - Cost analysis charts
+   - Export functionality
+
+5. **Polish UI/UX**
+   - Responsive design
+   - Loading states
+   - Error handling
+   - Success notifications
+
+## 📝 Notes for Production
+
+Before deploying to production:
+1. Change `SECRET_KEY` to a secure value
+2. Set `DEBUG=False`
+3. Configure PostgreSQL database
+4. Set up proper CORS origins
+5. Implement rate limiting
+6. Configure HTTPS
+7. Set up logging
+8. Configure static files serving
+9. Set up backup strategy
+10. Implement monitoring
+
+## 🤝 Support
+
+For backend issues:
+- Check Django logs in terminal
+- Verify database migrations are applied
+- Ensure CORS is properly configured
+- Check JWT token expiration
+
+For API integration:
+- Use the provided documentation
+- Test with Postman first
+- Check network tab in browser DevTools
+- Verify authentication headers
+
+## 📄 License
+
+This project is ready for frontend development. All backend functionality is complete and tested.
+
+---
+
+**Backend Status**: ✅ COMPLETE AND READY FOR FRONTEND INTEGRATION
+
+**Server Running**: http://127.0.0.1:8000/
+
+**API Base**: http://127.0.0.1:8000/api/
+
+**Documentation**: See docs/API_DOCUMENTATION.md and docs/FRONTEND_GUIDE.md

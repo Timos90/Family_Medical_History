@@ -23,8 +23,13 @@ CREATED_APP = [
     "apps.main",
 ]  # custom apps goe here
 
-THIRD_PARTY_APP = ['rest_framework.authtoken',
-]  # third party apps goe here
+THIRD_PARTY_APP = [
+    'rest_framework',
+    'rest_framework.authtoken',
+    'rest_framework_simplejwt',
+    'corsheaders',
+    'django_extensions',
+]  # third party apps go here
 
 INSTALLED_APPS = [*DEFAULT_APP, *CREATED_APP, *THIRD_PARTY_APP]
 
@@ -89,7 +94,9 @@ STATIC_URL = "static/"
 
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
-CORS_ALLOW_ALL_ORIGINS = True
+# CORS settings - Will be configured from environment variables
+CORS_ALLOW_ALL_ORIGINS = False  # Set to False for production
+CORS_ALLOW_CREDENTIALS = True
 
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -97,15 +104,19 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework.authentication.TokenAuthentication',  # This enables token authentication
-        'rest_framework.authentication.SessionAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-
+        'rest_framework.authentication.SessionAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',  # Ensures the user must be authenticated
     ],
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',  # ensures that the response is returned as JSON by default.
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
+    'DEFAULT_FILTER_BACKENDS': [
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
     ],
 }

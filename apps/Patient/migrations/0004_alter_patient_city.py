@@ -14,6 +14,7 @@ class Migration(migrations.Migration):
             model_name="patient",
             name="city",
             field=models.CharField(
+                max_length=20,
                 blank=True,
                 choices=[("Amude", "Amude"), ("Berlin", "Berlin")],
                 null=True,

@@ -1,8 +1,8 @@
 from rest_framework.decorators import api_view
 from apps.Appointment.models.appointment import Appointment
-from apps.Patient.serializer.new import PatientSerializer
+from apps.Patient.serializers import PatientSerializer
 from rest_framework.response import Response
-from apps.Appointment.serializer import AppointmentSerializer
+from apps.Appointment.serializers import AppointmentSerializer
 
 
 @api_view(['GET'])

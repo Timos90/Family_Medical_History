@@ -22,12 +22,11 @@ from django.urls import path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    #path('api/v1/patient/', include('apps.Patient.urls', namespace='patient-urls')), # this is for Api's path
-    #path('api-token-auth/', views.obtain_auth_token, name='api_token_auth'),
-    #path('api/token/', views.obtain_auth_token, name='api_token_auth'),
-
-    # Include all urls from patient
-     path("", include('apps.Patient.urls', namespace='Patien-urls')),
-
+    
+    # API endpoints - Main API routes for backend
+    path('api/', include('apps.api_urls')),
+    
+    # Frontend/Template URLs (kept for backward compatibility)
+    path("", include('apps.Patient.urls', namespace='Patient-urls')),
     path("", include('apps.main.urls')), 
 ]
